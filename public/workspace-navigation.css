@@ -1,0 +1,12 @@
+/* The original follow-along navigation retains its three tabs. */
+.video-entry{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#234d39;font-size:.82rem;font-weight:650;text-decoration:none;white-space:nowrap}
+.video-entry svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.video-entry:hover{text-decoration:underline;text-underline-offset:4px}
+.video-entry-header{margin-left:auto;padding:0 3px}
+.video-entry-sidebar{display:none}
+@media(min-width:900px){
+  .video-entry-header{display:none}
+  .video-entry-sidebar{display:flex;margin-top:9px;padding:8px 10px;border-top:1px solid #dedfd5}
+  .workspace-nav .video-entry-sidebar svg{display:block;margin:0}
+}
+@media(max-width:365px){.video-entry-header span{display:none}.video-entry-header{width:44px;justify-content:center}}

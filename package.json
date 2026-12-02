@@ -1,0 +1,9 @@
+{
+  "name": "verba-english-practice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dev.mjs",
+    "check": "node --check worker.mjs && node --check public/app.mjs && node --check public/player.mjs && node --check public/video-study.mjs && node --test \"test/*.test.mjs\""
+  }
+}

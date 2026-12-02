@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f1">
+<title>言辞 Verba · 视频精读</title>
+<link rel="icon" type="image/png" href="/icons/app-192.png">
+<link rel="stylesheet" href="/video-study.css">
+<link rel="stylesheet" href="/workspace-navigation.css">
+<script type="module" src="/video-study.mjs"></script>
+</head>
+<body>
+<svg class="symbol-bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h5L21 8l-5-5L4 15zM13 6l5 5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 1 4m-1-10v6h6m3-5v5l3 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.8 6M4 5v6h6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 0 1-2 2H3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m6 0v7H4V7h7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z"/></symbol>
+  <symbol id="i-sub" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h3m3 0h4M7 15h6m3 0h1"/></symbol>
+</svg>
+<div class="shell" id="shell">
+<nav class="sidebar" aria-label="练习工作台">
+  <a class="workspace-name" href="/" aria-label="言辞 Verba 工作台"><span class="nav-text">言辞 Verba</span></a>
+  <div class="module-nav">
+    <span class="module-label nav-text">学习</span>
+    <a class="module-link" href="/" aria-label="跟读"><span class="module-glyph"><svg><use href="#i-mic"/></svg></span><span class="module-copy nav-text">跟读<small>练听力与开口</small></span></a>
+    <a class="module-link" href="/video-study" aria-current="true" aria-label="视频精读"><span class="module-glyph"><svg><use href="#i-video"/></svg></span><span class="module-copy nav-text">视频精读<small>看视频，逐句学</small></span></a>
+    <div class="module-children nav-text">
+      <a href="/video-study" id="nav-library" aria-current="page"><svg><use href="#i-folder"/></svg>视频资料库</a>
+      <a href="#saved" id="nav-saved"><svg><use href="#i-star"/></svg>词句收藏</a>
+    </div>
+  </div>
+  <button class="nav-collapse subtle" id="collapse" aria-pressed="false" aria-label="收起导航"><svg><use href="#i-menu"/></svg><span class="nav-text">收起导航</span></button>
+</nav>
+<div class="workspace">
+  <header class="topbar">
+    <button id="back-library" class="subtle icon-btn" aria-label="返回视频资料库" hidden><svg><use href="#i-prev"/></svg></button>
+    <span id="breadcrumbs"><span class="crumb-parent">言辞 Verba /</span>视频资料库</span>
+    <div class="top-actions">
+      <a class="mobile-follow" href="/">跟读</a>
+      <button id="mobile-saved" class="subtle compact"><svg><use href="#i-star"/></svg>词句收藏</button>
+      <button id="focus-mode" class="subtle compact" aria-label="沉浸模式" aria-pressed="false" hidden><svg><use href="#i-full"/></svg><span>沉浸模式</span></button>
+    </div>
+  </header>
+  <main class="library" id="library">
+    <h1 tabindex="-1" id="library-title">视频资料库</h1>
+    <p class="intro">从视频里，逐句听懂、读懂、说出来。</p>
+    <form id="quick-import" class="quick-import">
+      <h2>导入视频</h2>
+      <div class="import-row">
+        <label class="quick-label"><span class="sr">视频链接</span><input id="quick-link" type="text" maxlength="2200" placeholder="粘贴 B 站、YouTube 或抖音链接"></label>
+        <button class="primary" type="submit">导入链接</button>
+        <button type="button" id="import-open"><svg><use href="#i-upload"/></svg>选本地文件</button>
+      </div>
+      <p>支持补传英文或英中双语 SRT / VTT 字幕。</p>
+    </form>
+    <div class="search-row">
+      <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="search" placeholder="搜索视频" aria-label="搜索视频"></label>
+
+    </div>
+    <section id="continue-area" hidden aria-labelledby="continue-title">
+      <h2 id="continue-title">继续上次</h2><div id="continue-item"></div>
+    </section>
+    <section class="library-section" aria-labelledby="items-title">
+      <div class="heading-row"><h2 id="items-title">我的视频</h2><span id="item-count"></span></div>
+      <div id="filters" class="filters" aria-label="按来源筛选">
+        <button data-source="all" aria-pressed="true">全部</button><button data-source="bilibili" aria-pressed="false">B 站</button>
+        <button data-source="youtube" aria-pressed="false">YouTube</button><button data-source="douyin" aria-pressed="false">抖音</button>
+        <button data-source="local" aria-pressed="false">本地</button>
+      </div>
+      <div id="library-items"></div>
+    </section>
+  </main>
+  <main id="saved" class="library" hidden>
+    <h1 id="saved-title" tabindex="-1">词句收藏</h1><p class="intro">先听原句，再试着复述。想不起来时，展开原文和解释。</p>
+    <div id="saved-items"></div>
+  </main>
+  <div id="study" class="study" hidden>
+    <main class="stage">
+      <h1 id="video-title" tabindex="-1"></h1>
+      <div class="video-meta"><span id="video-meta"></span><a id="open-original" target="_blank" rel="noopener noreferrer" hidden>打开原页 <svg><use href="#i-external"/></svg></a></div>
+      <div class="screen" id="screen"><div id="media"></div>
+        <div id="native-controls" class="native-controls" hidden>
+          <button id="play-video" aria-keyshortcuts="Space" class="icon-btn" aria-label="播放视频"><svg><use href="#i-play"/></svg></button>
+          <span id="video-clock">00:00 / —</span>
+          <input id="video-seek" type="range" min="0" max="0" step=".01" value="0" aria-label="视频播放进度">
+          <button id="mute-video" class="icon-btn" aria-label="静音"><svg><use href="#i-sound"/></svg></button>
+          <button id="fullscreen" class="icon-btn" aria-label="全屏播放"><svg><use href="#i-full"/></svg></button>
+        </div>
+      </div>
+      <p id="media-state" class="media-state" role="status" hidden></p>
+      <div class="sentence-card" id="sentence-card">
+        <div class="sentence-head"><span>当前句</span><time id="sentence-time">—</time><button class="subtle compact" id="save-sentence" hidden><svg><use href="#i-star"/></svg><span>收藏本句</span></button></div>
+        <div class="sentence-text" id="sentence-text" lang="en"></div>
+        <p class="sentence-zh" id="sentence-zh"></p>
+      </div>
+      <div id="study-controls" class="study-controls">
+        <button id="prev-cue" aria-keyshortcuts="ArrowLeft"><svg><use href="#i-prev"/></svg>上一句</button>
+        <button id="repeat-cue" aria-keyshortcuts="ArrowUp R"><svg><use href="#i-replay"/></svg>重听</button>
+        <button id="next-cue" aria-keyshortcuts="ArrowRight">下一句<svg><use href="#i-next"/></svg></button>
+        <button id="loop-cue" aria-keyshortcuts="L" aria-pressed="false"><svg><use href="#i-loop"/></svg><span>单句循环</span></button>
+        <button id="record-cue" class="primary"><svg><use href="#i-mic"/></svg>跟读</button>
+      </div>
+      <div class="study-options">
+        <label class="speed">倍速 <select id="video-speed" aria-label="播放倍速"><option>.5</option><option>.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+        <button id="toggle-en" class="subtle compact" aria-pressed="true">英文</button>
+        <button id="toggle-zh" class="subtle compact" aria-pressed="true">中文</button>
+        <button id="translate-cue" class="subtle compact" hidden>翻译本句</button>
+        <button id="manage-media" class="subtle compact"><svg><use href="#i-sub"/></svg>媒体与字幕</button>
+      </div>
+      <div id="review-prompt" class="review-prompt" hidden><p>先听原句，试着复述一遍。</p><button class="primary compact" id="reveal-review">展开原句和解释</button></div>
+      <p id="study-status" class="media-state" role="status" hidden></p>
+    </main>
+    <aside class="rail" id="rail" aria-label="字幕和精读">
+      <div class="rail-tabs" aria-label="字幕与 AI 面板">
+        <button id="show-transcript" aria-pressed="true">逐句字幕</button><button id="show-analysis" aria-pressed="false">AI 精读</button>
+      </div>
+      <div id="transcript">
+        <div class="rail-heading"><span id="cue-count"></span><button id="follow-cue" class="subtle compact">回到当前句</button></div>
+        <div id="cue-list" aria-label="逐句字幕"></div>
+      </div>
+      <div class="analysis-content rail-analysis" id="desktop-analysis" hidden></div>
+    </aside>
+  </div>
+</div>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <div class="dialog-heading"><h2 id="import-title">导入视频</h2><button class="subtle icon-btn" data-close="import-dialog" aria-label="关闭导入"><svg><use href="#i-close"/></svg></button></div>
+  <form id="import-form">
+    <label for="import-link">视频链接或分享文案</label>
+    <textarea rows="3" id="import-link" maxlength="2200" placeholder="粘贴 B 站、YouTube 或抖音视频链接"></textarea>
+    <label class="file-input">或选择本地视频<input type="file" id="import-video" accept="video/*,.m4v,.mov,.mkv"></label>
+    <label class="file-input">附加英文或双语字幕（可选）<input type="file" id="import-subtitles" accept=".srt,.vtt"></label>
+    <p id="import-status" role="status"></p>
+    <button class="primary" type="submit" id="import-submit">导入并打开</button>
+  </form>
+</dialog>
+<dialog id="media-dialog" aria-labelledby="media-title">
+  <div class="dialog-heading"><h2 id="media-title">媒体与字幕</h2><button class="subtle icon-btn" data-close="media-dialog" aria-label="关闭媒体设置"><svg><use href="#i-close"/></svg></button></div>
+  <p id="media-capabilities"></p>
+  <label class="file-input">补传英文或双语字幕<input type="file" id="attach-subtitles" accept=".srt,.vtt"></label>
+  <label class="file-input">关联有权使用的本地视频<input type="file" id="attach-media" accept="video/*,.m4v,.mov,.mkv"></label>
+  <label class="offset-label">字幕偏移（秒） <input type="number" id="cue-offset" min="-3600" max="3600" step="0.1" value="0"></label>
+  <p>正数让字幕晚出现，负数让字幕提前。</p>
+  <div class="dialog-actions"><button id="retry-source">重试读取来源</button><button id="transcribe-video">生成英文字幕</button></div>
+  <p id="media-dialog-state" role="status"></p>
+</dialog>
+<dialog id="word-dialog" class="sheet word-dialog" aria-labelledby="word-title">
+  <div class="dialog-heading"><h2 id="word-title" lang="en"></h2><button class="subtle icon-btn" data-close="word-dialog" aria-label="关闭词卡"><svg><use href="#i-close"/></svg></button></div>
+  <div id="word-content"></div>
+</dialog>
+<dialog id="analysis-dialog" class="sheet" aria-labelledby="mobile-analysis-title">
+  <div class="dialog-heading"><h2 id="mobile-analysis-title">AI 精读</h2><button class="subtle icon-btn" data-close="analysis-dialog" aria-label="关闭 AI 精读"><svg><use href="#i-close"/></svg></button></div>
+  <div class="analysis-content" id="mobile-analysis"></div>
+</dialog>
+<dialog id="record-dialog" class="sheet" aria-labelledby="record-title">
+  <div class="dialog-heading"><h2 id="record-title">录音对照</h2><button class="subtle icon-btn" data-close="record-dialog" aria-label="返回视频"><svg><use href="#i-close"/></svg></button></div>
+  <p id="record-quote" lang="en"></p>
+  <div class="dialog-actions"><button id="record-reference"><svg><use href="#i-replay"/></svg>听原声</button><button class="primary" id="record-toggle"><svg><use href="#i-mic"/></svg><span>录这一句</span></button></div>
+  <audio id="recorded-take" controls hidden></audio>
+  <p id="record-message" role="status"></p>
+</dialog>
+</body>
+</html>
